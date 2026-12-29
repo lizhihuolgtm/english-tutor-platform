@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>This is me! 英语家教系统化学习平台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">EN</div>
+        <div>
+          <div class="brand-title">英语家教平台</div>
+          <div class="brand-sub">外研八上 · 中考考点系统化</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span><span>教学总览</span>
+        </button>
+        <button class="nav-item" data-view="vocab">
+          <span class="nav-icon">📚</span><span>核心词汇库</span>
+          <span class="nav-pill" id="nav-vocab-count">48</span>
+        </button>
+        <button class="nav-item" data-view="grammar">
+          <span class="nav-icon">🧠</span><span>语法考点宝典</span>
+          <span class="nav-pill" id="nav-grammar-count">4</span>
+        </button>
+        <button class="nav-item" data-view="reading">
+          <span class="nav-icon">🌹</span><span>课文精讲馆</span>
+        </button>
+        <button class="nav-item" data-view="quiz">
+          <span class="nav-icon">⚡</span><span>实时刷题测评</span>
+        </button>
+        <button class="nav-item" data-view="mistakes">
+          <span class="nav-icon">📌</span><span>自动错题本</span>
+          <span class="nav-pill alert" id="nav-mistake-count">0</span>
+        </button>
+        <button class="nav-item" data-view="teacher">
+          <span class="nav-icon">👩‍🏫</span><span>教师备课与记录</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="tts-toggle">
+          <span>🔊 发音口音：</span>
+          <select id="accentSelect" aria-label="选择英语发音口音">
+            <option value="en-GB">英式 (UK)</option>
+            <option value="en-US">美式 (US)</option>
+          </select>
+        </div>
+        <div class="backup-actions">
+          <button class="btn-ghost btn-sm" id="exportDataBtn">导出备份</button>
+          <label class="btn-ghost btn-sm" style="cursor:pointer;">
+            导入备份
+            <input type="file" id="importDataInput" accept=".json" hidden />
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <!-- Top Bar with Global Instant Search -->
+      <header class="topbar">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="切换菜单">☰</button>
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="globalSearchInput" placeholder="实时答疑检索：输入单词、中文、短语或考点（如 instead of / twelfth / German / 反身代词）..." autocomplete="off" />
+          <button class="search-clear" id="searchClearBtn" hidden>✕</button>
+          <div class="search-dropdown" id="searchDropdown" hidden></div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn-primary btn-sm" id="quickAddWordBtn">+ 录入新词</button>
+          <button class="btn-outline btn-sm" id="quickQuizBtn">⚡ 快速测验</button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="content">
+        <!-- 1. DASHBOARD VIEW -->
+        <section class="view active" id="view-dashboard">
+          <div class="hero-banner">
+            <div>
+              <div class="hero-tag">外研版八年级上册 · Unit 1 This is me · 中考高频考点体系</div>
+              <h1>欢迎来到你的专属英语家教学习平台</h1>
+              <p>每节课的单词、语法口诀、课文精读与错题全部沉淀于此，课上可投屏精讲，课后可随时检索、跟读发音、刷题巩固。</p>
+            </div>
+            <div class="hero-progress-ring">
+              <div class="ring-num" id="dash-mastery-pct">0%</div>
+              <div class="ring-label">词汇掌握率</div>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-label">已系统沉淀课程</div>
+              <div class="stat-val" id="stat-lessons">7 节</div>
+              <div class="stat-sub">4节词汇 · 4大语法 · 1篇课文</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">核心词汇库</div>
+              <div class="stat-val" id="stat-words">48 词</div>
+              <div class="stat-sub" id="stat-mastered-sub">已掌握 0 词 · 待复习 48 词</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">中考高频题库</div>
+              <div class="stat-val" id="stat-questions">36 题</div>
+              <div class="stat-sub" id="stat-quiz-sub">支持即时批改与考点解析</div>
+            </div>
+            <div class="stat-card warn">
+              <div class="stat-label">错题本待攻克</div>
+              <div class="stat-val" id="stat-mistakes">0 题</div>
+              <div class="stat-sub">做错自动收录，答对自动移出</div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h2>📅 课程体系时间轴（点击直达对应考点）</h2>
+            <button class="btn-outline btn-sm" data-goto="teacher">+ 记录新课</button>
+          </div>
+          <div class="timeline-grid" id="lessonTimeline"></div>
+        </section>
+
+        <!-- 2. VOCABULARY VIEW -->
+        <section class="view" id="view-vocab">
+          <div class="section-head">
+            <div>
+              <h2>📚 核心词汇精讲与闪卡库</h2>
+              <p class="muted">支持按课时筛选、关键词检索、真人发音朗读与翻转闪卡记忆</p>
+            </div>
+            <div class="view-mode-switch">
+              <button class="tab-btn active" data-vmode="list">精讲列表</button>
+              <button class="tab-btn" data-vmode="flashcard">闪卡背词</button>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <select id="vocabLessonFilter">
+              <option value="all">全部课时（48词）</option>
+              <option value="L1">第1课：基础17词 (suppose ~ already)</option>
+              <option value="L2">第2课：进阶14词 (difference ~ quality)</option>
+              <option value="L3">第3课：突破7词 (impossible ~ fear)</option>
+              <option value="L4">第4课：苏炳添10词 (succeed ~ superman)</option>
+              <option value="custom">教师新增词汇</option>
+            </select>
+            <select id="vocabStatusFilter">
+              <option value="all">全部掌握状态</option>
+              <option value="unmastered">待掌握 / 需复习</option>
+              <option value="mastered">已掌握</option>
+            </select>
+            <input type="text" id="vocabSearchInput" placeholder="筛选当前列表单词或中文..." />
+          </div>
+
+          <!-- List Mode -->
+          <div id="vocabListContainer" class="vocab-grid"></div>
+
+          <!-- Flashcard Mode -->
+          <div id="vocabFlashcardContainer" class="flashcard-stage" hidden>
+            <div class="fc-progress" id="fcProgress">1 / 48</div>
+            <div class="flashcard" id="flashcardEl">
+              <div class="fc-face fc-front">
+                <div class="fc-lesson-tag" id="fcLessonTag">第1课</div>
+                <div class="fc-word" id="fcWord">suppose</div>
+                <div class="fc-ipa" id="fcIpa">/səˈpəʊz/</div>
+                <button class="btn-outline btn-sm fc-speak-btn" id="fcSpeakBtn">🔊 朗读单词</button>
+                <div class="fc-hint">点击卡片翻转查看释义、短语与中考考点</div>
+              </div>
+              <div class="fc-face fc-back">
+                <div class="fc-meaning" id="fcMeaning">v. 认为；猜想</div>
+                <div class="fc-detail-box" id="fcDetailBox"></div>
+              </div>
+            </div>
+            <div class="fc-controls">
+              <button class="btn-outline" id="fcPrevBtn">← 上一个</button>
+              <button class="btn-warn" id="fcReviewBtn">🟡 需再复习</button>
+              <button class="btn-primary" id="fcMasterBtn">✅ 已掌握</button>
+              <button class="btn-outline" id="fcNextBtn">下一个 →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. GRAMMAR VIEW -->
+        <section class="view" id="view-grammar">
+          <div class="section-head">
+            <div>
+              <h2>🧠 中考高频语法考点宝典</h2>
+              <p class="muted">口诀卡片 + 对比表格 + 中考易错陷阱，一页查清所有规则</p>
+            </div>
+          </div>
+          <div class="grammar-tabs" id="grammarTabs"></div>
+          <div class="grammar-body" id="grammarContent"></div>
+        </section>
+
+        <!-- 4. READING VIEW -->
+        <section class="view" id="view-reading">
+          <div class="section-head">
+            <div>
+              <h2>🌹 课文精讲馆 · A red, red rose</h2>
+              <p class="muted">外研版八年级上册 Unit 1 核心阅读：逐段精读、译文开关、跟读朗读与中考写作模板</p>
+            </div>
+            <div class="reading-tools">
+              <button class="btn-outline btn-sm" id="toggleTransBtn">👁 隐藏译文（课堂翻译模式）</button>
+              <button class="btn-primary btn-sm" id="speakFullReadingBtn">🔊 朗读全文</button>
+            </div>
+          </div>
+          <div id="readingContainer"></div>
+        </section>
+
+        <!-- 5. QUIZ VIEW -->
+        <section class="view" id="view-quiz">
+          <div class="section-head">
+            <div>
+              <h2>⚡ 实时刷题测评中心</h2>
+              <p class="muted">覆盖全部已讲词汇、语法与课文考点，实时判分，错题自动进入错题本</p>
+            </div>
+          </div>
+          <div class="quiz-setup-card" id="quizSetup">
+            <div class="quiz-topic-row">
+              <label>选择测评专题：</label>
+              <div class="topic-chips" id="quizTopicChips">
+                <button class="chip active" data-topic="all">全科综合模拟</button>
+                <button class="chip" data-topic="vocab">核心词汇 (48词)</button>
+                <button class="chip" data-topic="nouns">名词的单复数</button>
+                <button class="chip" data-topic="preps">介词的用法</button>
+                <button class="chip" data-topic="ordinals">序数词专题</button>
+                <button class="chip" data-topic="pronouns">人称代词变换</button>
+                <button class="chip" data-topic="reading">A red, red rose</button>
+              </div>
+            </div>
+            <div class="quiz-start-row">
+              <label>每次题量：
+                <select id="quizCountSelect">
+                  <option value="5">5 题（快速热身）</option>
+                  <option value="10" selected>10 题（标准随堂测）</option>
+                  <option value="99">全部题目（深度刷题）</option>
+                </select>
+              </label>
+              <button class="btn-primary" id="startQuizBtn">开始实时测评 →</button>
+            </div>
+          </div>
+          <div id="quizArena" hidden></div>
+        </section>
+
+        <!-- 6. MISTAKES VIEW -->
+        <section class="view" id="view-mistakes">
+          <div class="section-head">
+            <div>
+              <h2>📌 自动错题本</h2>
+              <p class="muted">刷题答错的题目自动沉淀到这里，支持一键重练，彻底消灭薄弱点</p>
+            </div>
+            <div class="reading-tools">
+              <button class="btn-primary btn-sm" id="retryMistakesBtn">⚡ 一键重做全部错题</button>
+              <button class="btn-outline btn-sm" id="clearMistakesBtn">清空错题本</button>
+            </div>
+          </div>
+          <div id="mistakesContainer"></div>
+        </section>
+
+        <!-- 7. TEACHER WORKSPACE VIEW -->
+        <section class="view" id="view-teacher">
+          <div class="section-head">
+            <div>
+              <h2>👩‍🏫 教师备课管理 & 实时课堂笔记</h2>
+              <p class="muted">随堂记录学生表现、课后作业，一键生成微信反馈；随时录入新单词与新课时</p>
+            </div>
+          </div>
+          <div class="teacher-grid">
+            <div class="card">
+              <h3>📝 实时课堂反馈与作业生成器</h3>
+              <div class="form-row">
+                <label>学生姓名</label>
+                <input type="text" id="noteStudent" placeholder="例如：雨欣同学" />
+              </div>
+              <div class="form-row">
+                <label>本节授课主题</label>
+                <input type="text" id="noteTopic" placeholder="例如：Unit 1 课文 A red, red rose + 人称代词" />
+              </div>
+              <div class="form-row">
+                <label>课堂亮点与薄弱考点</label>
+                <textarea id="noteStrength" rows="3" placeholder="例如：词汇拼写熟练；需重点巩固反身代词复数 yourselves/themselves 及介词+doing..."></textarea>
+              </div>
+              <div class="form-row">
+                <label>课后巩固作业</label>
+                <textarea id="noteHomework" rows="3" placeholder="1. 默写五格代词总表&#10;2. 熟读 A red, red rose 第5-6段&#10;3. 完成平台实时刷题10道"></textarea>
+              </div>
+              <div class="btn-row">
+                <button class="btn-primary" id="saveNoteBtn">保存课堂记录</button>
+                <button class="btn-outline" id="copyWechatBtn">📋 一键复制家长反馈</button>
+              </div>
+              <div id="savedNotesList" class="saved-notes-list"></div>
+            </div>
+
+            <div class="card">
+              <h3>➕ 录入新课词汇（实时同步至词汇库与闪卡）</h3>
+              <div class="form-row">
+                <label>英文单词 *</label>
+                <input type="text" id="newWordText" placeholder="例如：confident" />
+              </div>
+              <div class="form-row">
+                <label>音标</label>
+                <input type="text" id="newWordIpa" placeholder="例如：/ˈkɒnfɪdənt/" />
+              </div>
+              <div class="form-row">
+                <label>词性与中文释义 *</label>
+                <input type="text" id="newWordMeaning" placeholder="例如：adj. 自信的，有信心的" />
+              </div>
+              <div class="form-row">
+                <label>常用短语（用分号隔开）</label>
+                <input type="text" id="newWordPhrases" placeholder="例如：be confident in...; feel confident about..." />
+              </div>
+              <div class="form-row">
+                <label>经典例句</label>
+                <input type="text" id="newWordExample" placeholder="例如：She is confident in speaking English." />
+              </div>
+              <div class="form-row">
+                <label>中考核心考点</label>
+                <textarea id="newWordExam" rows="2" placeholder="例如：名词 confidence；be confident in/about..."></textarea>
+              </div>
+              <button class="btn-primary" id="addCustomWordBtn">保存到词汇库</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
