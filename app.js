@@ -175,15 +175,23 @@
         });
       }
     });
-    // Search grammar
+    // Search grammar (all rich card types)
     window.TUTOR_DATA.grammar.forEach(g => {
       g.cards.forEach(c => {
-        const txt = (c.items ? c.items.join(" ") : (c.rows ? c.rows.flat().join(" ") : "")).toLowerCase();
-        if (g.title.toLowerCase().includes(q) || c.title.toLowerCase().includes(q) || txt.includes(q)) {
+        const parts = [g.title, c.title, c.text || ""];
+        if (c.items) {
+          c.items.forEach(it => parts.push(typeof it === "string" ? it : `${it.en || ""} ${it.cn || ""} ${it.note || ""} ${it.q || ""} ${it.a || ""}`));
+        }
+        if (c.rows) parts.push(c.rows.flat().join(" "));
+        if (c.steps) c.steps.forEach(st => parts.push(`${st.title} ${st.desc}`));
+        if (c.pairs) c.pairs.forEach(pr => parts.push(`${pr.bad} ${pr.good} ${pr.why}`));
+        const txt = parts.join(" ").toLowerCase();
+        if (txt.includes(q)) {
+          const preview = c.text || (c.items && typeof c.items[0] === "string" ? c.items[0] : "") || (c.pairs ? c.pairs[0].why : "点击查看详细语法精讲与对比表");
           hits.push({
             tag: "语法",
             title: `${g.title} · ${c.title}`,
-            desc: c.items ? c.items[0] : "点击查看完整语法对比表",
+            desc: preview.slice(0, 90),
             action: () => {
               currentGrammarId = g.id;
               switchView("grammar");
@@ -388,8 +396,43 @@
     const g = window.TUTOR_DATA.grammar.find(x => x.id === currentGrammarId) || window.TUTOR_DATA.grammar[0];
     const bodyEl = document.getElementById("grammarContent");
     bodyEl.innerHTML = `
+      <div class="g-hero">
+        <div>
+          <div class="g-hero-meta">
+            <span class="g-hero-badge">${g.level || "初中核心语法"}</span>
+            <span class="g-hero-badge">${g.examWeight || "中考高频必考"}</span>
+          </div>
+          <h3>${g.title}</h3>
+          <p>${g.intro || g.subtitle || ""}</p>
+        </div>
+        <button class="btn-outline" id="grammarQuickQuizBtn">⚡ 做本专题专项测评 →</button>
+      </div>
       <div class="grammar-grid">
-        ${g.cards.map(c => {
+        ${g.cards.map((c, cIdx) => {
+          if (c.type === "kid_intro") {
+            return `
+              <div class="g-kid-box">
+                <h3>${c.title}</h3>
+                <p>${c.text}</p>
+              </div>
+            `;
+          }
+          if (c.type === "steps") {
+            return `
+              <div class="g-card full">
+                <h3>${c.title}</h3>
+                <div class="g-steps">
+                  ${c.steps.map(st => `
+                    <div class="g-step-item">
+                      <span class="g-step-num">${st.num}</span>
+                      <h4>${st.title}</h4>
+                      <p>${st.desc}</p>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+          }
           if (c.type === "table") {
             return `
               <div class="g-card full">
@@ -403,8 +446,57 @@
               </div>
             `;
           }
+          if (c.type === "examples") {
+            return `
+              <div class="g-card full">
+                <h3>${c.title}</h3>
+                <div class="g-example-list">
+                  ${c.items.map(ex => `
+                    <div class="g-ex-row">
+                      <div>
+                        <div class="g-ex-en">${ex.en}</div>
+                        <div class="g-ex-cn">${ex.cn}</div>
+                        ${ex.note ? `<span class="g-ex-note">★ 考点：${ex.note}</span>` : ""}
+                      </div>
+                      <button class="icon-btn g-speak-btn" data-text="${ex.en.replace(/"/g, "")}" title="点击朗读例句">🔊</button>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+          }
+          if (c.type === "compare") {
+            return `
+              <div class="g-card trap full">
+                <h3>${c.title}</h3>
+                <div class="g-compare-list">
+                  ${c.pairs.map(pr => `
+                    <div class="g-cmp-row">
+                      <div class="g-cmp-bad">${pr.bad}</div>
+                      <div class="g-cmp-good">${pr.good}</div>
+                      <div class="g-cmp-why">💡 原因：${pr.why}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            `;
+          }
+          if (c.type === "mini_check") {
+            return `
+              <div class="g-mini-check">
+                <h3>${c.title}</h3>
+                ${c.items.map((it, qIdx) => `
+                  <div class="g-mini-q">
+                    <p>${it.q}</p>
+                    <button class="btn-outline btn-sm toggle-mini-ans" data-target="mini_${cIdx}_${qIdx}">👁 查看答案与解析</button>
+                    <div class="g-mini-ans" id="mini_${cIdx}_${qIdx}" hidden>✅ 解析：${it.a}</div>
+                  </div>
+                `).join("")}
+              </div>
+            `;
+          }
           return `
-            <div class="g-card ${c.type === "mnemonic" ? "mnemonic full" : c.type === "trap" ? "trap" : ""}">
+            <div class="g-card ${c.type === "mnemonic" ? "mnemonic full" : c.type === "trap" ? "trap full" : "full"}">
               <h3>${c.title}</h3>
               <ul>${c.items.map(it => `<li>${it}</li>`).join("")}</ul>
             </div>
@@ -412,6 +504,25 @@
         }).join("")}
       </div>
     `;
+
+    const qBtn = document.getElementById("grammarQuickQuizBtn");
+    if (qBtn && g.quizTopic) {
+      qBtn.addEventListener("click", () => {
+        const pool = window.TUTOR_DATA.quizBank.filter(q => q.topic === g.quizTopic);
+        startQuizSession([...pool].sort(() => Math.random() - 0.5), false);
+      });
+    }
+    bodyEl.querySelectorAll(".g-speak-btn").forEach(b => {
+      b.addEventListener("click", () => speak(b.dataset.text));
+    });
+    bodyEl.querySelectorAll(".toggle-mini-ans").forEach(b => {
+      b.addEventListener("click", () => {
+        const el = document.getElementById(b.dataset.target);
+        if (!el) return;
+        el.hidden = !el.hidden;
+        b.textContent = el.hidden ? "👁 查看答案与解析" : "🙈 隐藏答案";
+      });
+    });
   }
 
   // ===== Reading View =====

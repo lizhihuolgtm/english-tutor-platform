@@ -52,6 +52,13 @@ window.TUTOR_DATA = {
       summary: "主格/宾格/形物/名物/反身代词全景表、礼貌排序、有名则形/无名则名、双重所有格、it/one/that辨析。",
       tags: ["五格总表", "a friend of mine", "反身代词8短语", "it/one/that"],
       targetView: "grammar", filterKey: "pronouns"
+    },
+    {
+      id: "G5", date: "2027-01-01", type: "grammar", badge: "语法专题",
+      title: "语法专题：疑问句、五大提问与一般疑问句",
+      summary: "一般疑问句3步口诀、照妖镜助动词、Must/May/Could特例、5W提问、How家族7兄弟与划线提问4步法。",
+      tags: ["一般疑问句", "5W+How家族", "Must否定用needn't", "划线提问4步法"],
+      targetView: "grammar", filterKey: "questions"
     }
   ],
 
@@ -492,6 +499,18 @@ window.TUTOR_DATA = {
     { id:"q33", topic:"reading", q:"In 'A red, red rose', what does “studied” in “Maddie studied my face” mean?", options:["Learned a subject","Looked at carefully","Drew a picture","Turned away"], ans:1, exp:"熟词生义！由上文 Instead of looking away（没有移开目光）可推出是“仔细端详”。" },
     { id:"q34", topic:"reading", q:"______ I only replied “thank you”, it turned sunny in my heart.", options:["Although; but","Although; /","Because; so","But; /"], ans:1, exp:"Although（虽然）绝不能与 but 连用！" },
     { id:"q35", topic:"reading", q:"For the first time, I could look at my birthmark without quickly ______ away.", options:["turn","turned","turning","to turn"], ans:2, exp:"介词 without 后面接动词必须变成动名词 turning！" },
-    { id:"q36", topic:"reading", q:"I haven't told Maddie the whole story ______, but I have ______ learnt to accept myself.", options:["already; yet","yet; already","yet; yet","already; already"], ans:1, exp:"现在完成时：否定句句末用 yet，肯定句用 already！" }
+    { id:"q36", topic:"reading", q:"I haven't told Maddie the whole story ______, but I have ______ learnt to accept myself.", options:["already; yet","yet; already","yet; yet","already; already"], ans:1, exp:"现在完成时：否定句句末用 yet，肯定句用 already！" },
+
+    // Questions & 5W & Yes/No (10)
+    { id:"q37", topic:"questions", q:"— Must I return the library book today?  — No, you ______. You can keep it until Friday.", options:["mustn't","can't","needn't","shouldn't"], ans:2, exp:"Must I...? 的否定回答必须用 No, you needn't / don't have to（不必）；mustn't 意为“禁止”！" },
+    { id:"q38", topic:"questions", q:"— Could you please help me carry this heavy box?  — Yes, ______.", options:["I could","I can","I must","I'm"], ans:1, exp:"Could you please...? 表委婉请求（不是过去时），回答用 can，不用 could！" },
+    { id:"q39", topic:"questions", q:"— Would you like ______ orange juice?  — Yes, please.", options:["any","some","many","a"], ans:1, exp:"一般疑问句通常 some 变 any，但表委婉邀请、希望得到肯定回答时保留 some！" },
+    { id:"q40", topic:"questions", q:"— Do you prefer reading books ______ watching movies?  — Reading books.", options:["and","but","or","so"], ans:2, exp:"选择疑问句用 or 连接两个选项，答句不能用 Yes/No，直接选其中一项！" },
+    { id:"q41", topic:"questions", q:"— ______ is it from your home to school?  — About ten minutes' walk.", options:["How long","How far","How often","How soon"], ans:1, exp:"答句 ten minutes' walk 表示距离，问距离用 How far！" },
+    { id:"q42", topic:"questions", q:"— ______ do you visit your grandparents?  — Twice a month.", options:["How long","How soon","How often","How many"], ans:2, exp:"答句 Twice a month 表示频率，问频率用 How often！" },
+    { id:"q43", topic:"questions", q:"— ______ will the new bridge be completed?  — In two months.", options:["How soon","How long","How often","How far"], ans:0, exp:"答句是将来时间段 In two months（两个月后），必须用 How soon 提问！" },
+    { id:"q44", topic:"questions", q:"— ______ have you lived in this city?  — Since I was five years old.", options:["How soon","How often","How far","How long"], ans:3, exp:"答句见 for / since 表示持续多久，必须用 How long 提问！" },
+    { id:"q45", topic:"questions", q:"— ______ broke the classroom window just now?  — Sorry, I don't know.", options:["Who did","Who","Whom","Whose"], ans:1, exp:"疑问词 Who 本身作主语时，直接用陈述语序（Who broke...），不借助动词 did！" },
+    { id:"q46", topic:"questions", q:"He hardly ever plays computer games on school nights, ______?", options:["doesn't he","does he","isn't he","is he"], ans:1, exp:"反意疑问句前句含否定词 hardly ever，视为前否后肯；实义动词三单用 does he！" }
   ]
 };
