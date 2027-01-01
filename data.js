@@ -59,6 +59,20 @@ window.TUTOR_DATA = {
       summary: "一般疑问句3步口诀、照妖镜助动词、Must/May/Could特例、5W提问、How家族7兄弟与划线提问4步法。",
       tags: ["一般疑问句", "5W+How家族", "Must否定用needn't", "划线提问4步法"],
       targetView: "grammar", filterKey: "questions"
+    },
+    {
+      id: "G6", date: "2027-01-01", type: "grammar", badge: "语法王牌",
+      title: "语法专题：动词 8 大时态全精讲",
+      summary: "一般现在/过去/将来、现在/过去进行、现在/过去/将来完成时全景梳理，攻克主将从现、when/while与瞬间转延续。",
+      tags: ["8大时态总表", "主将从现", "瞬间转延续12组", "had done / will have done"],
+      targetView: "grammar", filterKey: "tenses"
+    },
+    {
+      id: "G7", date: "2027-01-01", type: "grammar", badge: "核心速查",
+      title: "语法专题：常用动词变形大全（70+不规则表）",
+      summary: "三单(-s/-es)、现在分词(-ing双写清单与不双写陷阱)、-ed发音，以及按AAA/ABA/ABB/ABC分组的70+不规则动词总表。",
+      tags: ["重读闭音节双写", "AAA/ABA/ABB/ABC", "70+不规则动词", "lie vs lay"],
+      targetView: "grammar", filterKey: "verb_forms"
     }
   ],
 
@@ -511,6 +525,22 @@ window.TUTOR_DATA = {
     { id:"q43", topic:"questions", q:"— ______ will the new bridge be completed?  — In two months.", options:["How soon","How long","How often","How far"], ans:0, exp:"答句是将来时间段 In two months（两个月后），必须用 How soon 提问！" },
     { id:"q44", topic:"questions", q:"— ______ have you lived in this city?  — Since I was five years old.", options:["How soon","How often","How far","How long"], ans:3, exp:"答句见 for / since 表示持续多久，必须用 How long 提问！" },
     { id:"q45", topic:"questions", q:"— ______ broke the classroom window just now?  — Sorry, I don't know.", options:["Who did","Who","Whom","Whose"], ans:1, exp:"疑问词 Who 本身作主语时，直接用陈述语序（Who broke...），不借助动词 did！" },
-    { id:"q46", topic:"questions", q:"He hardly ever plays computer games on school nights, ______?", options:["doesn't he","does he","isn't he","is he"], ans:1, exp:"反意疑问句前句含否定词 hardly ever，视为前否后肯；实义动词三单用 does he！" }
+    { id:"q46", topic:"questions", q:"He hardly ever plays computer games on school nights, ______?", options:["doesn't he","does he","isn't he","is he"], ans:1, exp:"反意疑问句前句含否定词 hardly ever，视为前否后肯；实义动词三单用 does he！" },
+
+    // Verb Tenses & Conjugations (14)
+    { id:"q47", topic:"tenses", q:"I will send you a message as soon as I ______ in Shanghai tomorrow.", options:["arrive","will arrive","arrived","have arrived"], ans:0, exp:"中考第一高频【主将从现】：as soon as 引导时间状语从句，主句将来时，从句必须用一般现在时 arrive！" },
+    { id:"q48", topic:"tenses", q:"Look! The boys ______ football happily on the playground.", options:["play","played","are playing","will play"], ans:2, exp:"句首提示词 Look! / Listen! 表示动作此刻正在发生，用现在进行时 are playing。" },
+    { id:"q49", topic:"tenses", q:"— What were you doing at 8:00 last night?  — I ______ my homework.", options:["did","was doing","am doing","have done"], ans:1, exp:"at 8:00 last night 表示过去某一精确时刻正在做某事，用过去进行时 was doing。" },
+    { id:"q50", topic:"tenses", q:"There ______ a wonderful concert in our school hall next Friday.", options:["will have","is going to have","will be","has"], ans:2, exp:"There be 句型的将来时是 There will be 或 There is going to be，绝不能把 be 换成 have！" },
+    { id:"q51", topic:"tenses", q:"— Where is Miss Wang?  — She ______ Beijing for a meeting. She will be back tomorrow.", options:["has been to","has gone to","has been in","went to"], ans:1, exp:"“明天才回来”说明人还在北京没回来，用 has gone to（去了未回）；has been to 表示去过已回。" },
+    { id:"q52", topic:"tenses", q:"My uncle ______ this car for five years, and it still works very well.", options:["has bought","bought","has had","buys"], ans:2, exp:"句中出现 for five years，瞬间动词 buy 不能延续，必须变身为延续性动词 have → has had！" },
+    { id:"q53", topic:"tenses", q:"Our physics teacher told us that the earth ______ around the sun.", options:["moved","moves","is moving","has moved"], ans:1, exp:"客观真理永用一般现在时，不受主句过去时 told 的影响！" },
+    { id:"q54", topic:"tenses", q:"By the time I got to the cinema, the movie ______ for ten minutes.", options:["has begun","had begun","had been on","began"], ans:2, exp:"by the time + 过去时用过去完成时（过去的过去），且有 for ten minutes，begin 须变 be on → had been on！" },
+    { id:"q55", topic:"tenses", q:"By the end of next year, we ______ more than 3,000 English words.", options:["learn","learned","had learned","will have learned"], ans:3, exp:"by the end of next year（到明年底之前）是将来完成时标志 → will have learned！" },
+    { id:"q56", topic:"tenses", q:"While my mother ______ dinner, my father was reading a newspaper.", options:["cooked","cooks","was cooking","has cooked"], ans:2, exp:"While 引导两个同时进行的过去长动作，两个分句都用过去进行时！" },
+    { id:"q57", topic:"tenses", q:"Su Bingtian ______ a new Asian record in Tokyo in 2021.", options:["sets","set","has set","had set"], ans:1, exp:"in 2021 是明确的过去时间，必须用一般过去时（set 属于 AAA 型，过去式同形 set）。" },
+    { id:"q58", topic:"tenses", q:"His grandpa ______ for three years, and we still miss him very much.", options:["has died","died","has been dead","was dead"], ans:2, exp:"有 for three years，瞬间动词 die 必须变身为延续状态 be dead → has been dead！" },
+    { id:"q59", topic:"tenses", q:"Look! The little cat is ______ comfortably under the warm sun.", options:["lieing","lying","laying","lain"], ans:1, exp:"lie（躺）以 ie 结尾，变现在分词要改 ie 为 y 加 ing → lying！（同理 die→dying, tie→tying）" },
+    { id:"q60", topic:"tenses", q:"Which group of verb forms is COMPLETELY right?（以下哪组动词变形完全正确？）", options:["swim-swam-swum; begin-began-begun","stop-stoped; open-openning","teach-teached; stick-sticked","fly-flied; forget-forgot-forgot"], ans:0, exp:"swim-swam-swum、begin-began-begun（i→a→u 韵律组）完全正确！其余应为 stopped, opening, taught, stuck, flew-flown, forgotten。" }
   ]
 };

@@ -406,5 +406,193 @@ window.TUTOR_DATA.grammar = [
         ]
       }
     ]
+  },
+
+  // =======================================================================
+  // 专题 6：动词 8 大时态全精讲（新增同步！）
+  // =======================================================================
+  {
+    id: "tenses",
+    title: "6. 动词 8 大时态全精讲",
+    quizTopic: "tenses",
+    level: "小学5年级 ~ 初中中考语法王牌",
+    examWeight: "中考第一大考点：单选 / 完形 / 语法填空 / 作文必占 10~15 分！",
+    intro: "用“时间相机”大白话秒懂 8 大时态（一般现在/过去/将来、现在/过去进行、现在/过去/将来完成时），一次性打通主将从现、when vs while、been to / gone to 与瞬间动词转延续！",
+    cards: [
+      {
+        type: "kid_intro",
+        title: "🌱 5年级秒懂：英语为什么有这么多“时态”？",
+        text: "中文说“我昨天吃饭、我每天吃饭、我明天吃饭”，“吃”字从来不变；但英语动词就像一台“时间相机”——它必须换衣服来告诉你两件事：① 动作发生在什么时间（过去 / 现在 / 将来）；② 动作处于什么状态（平时习惯 / 正在进行 / 已经完成）。把【3个时间 × 3种状态】像九宫格一样拼起来，初中全部 8 大时态你 1 分钟就能看透！"
+      },
+      {
+        type: "table",
+        title: "📋 全景总表：一张表看清英语 8 大核心时态公式 & 标志词",
+        headers: ["时态名称", "核心动词公式", "大白话含义", "时间标志词（秒杀题眼！）"],
+        rows: [
+          ["1. 一般现在时", "do / does (am/is/are)", "平时习惯、客观真理、主将从现", "every day, always, usually, often, twice a week"],
+          ["2. 一般过去时", "did (was / were)", "过去发生并已结束（不谈现在）", "yesterday, ...ago, last week, in 2021, just now"],
+          ["3. 一般将来时", "will do / be going to do", "将来打算或即将发生", "tomorrow, next week, in+时间段, soon, in 2030"],
+          ["4. 现在进行时", "am / is / are + doing", "此时此刻或现阶段正在做", "now, at the moment, Look!, Listen!, these days"],
+          ["5. 过去进行时", "was / were + doing", "过去某一精确时刻正在做", "at 8 last night, at that time, when / while"],
+          ["6. 现在完成时 ★", "have / has + done", "过去开始持续至今 / 影响留到现在", "already, yet, ever, never, just, for+段, since+点"],
+          ["7. 过去完成时 ★", "had + done", "“过去的过去”（在过去某事之前已完成）", "by the end of last..., by the time+过去时"],
+          ["8. 将来完成时 ★", "will have + done", "到将来某一时刻之前“届时已完成”", "by next year, by the end of next..., by+将来时间"]
+        ]
+      },
+      {
+        type: "mnemonic",
+        title: "★ 中考时态 5 大王牌口诀（考前必背！）",
+        items: [
+          "【主将从现】：if(如果) / unless(除非) / as soon as(一…就) / until(直到) 引导从句表将来，主句用将来时，从句必须用【一般现在时】！（I will call you as soon as I arrive.）",
+          "【一般过去 vs 现在完成】：只要句中出现具体过去时间（yesterday / ago / in 2021 / just now / When did...?），绝不能用现在完成时，必须用【一般过去时】！",
+          "【when vs while】：长动作被短动作打断 → 过去进行 + when + 一般过去；两个长动作同时进行 → while + 两个过去进行（while 后必接延续动词）！",
+          "【三剑客辨析】：have been to（去过已回）；have gone to（去了未回）；have been in + 地点 + 时间段（在某地待了多久）！",
+          "【过去完成 vs 将来完成】：by the time + 过去时 → 主句 had done（过去的过去）；by + 将来时间 / by the time + 一般现在时 → 主句 will have done（届时已完成）！"
+        ]
+      },
+      {
+        type: "table",
+        title: "🔥 现在完成时第一杀手：瞬间动词 → 延续性动词 12 组必背转换表（配 for / since！）",
+        headers: ["瞬间动词（绝不能配 for/since）", "变身延续性状态（可配 for/since）", "瞬间动词", "变身延续性状态"],
+        rows: [
+          ["buy（买）", "have (had) ★", "begin / start（开始）", "be on ★"],
+          ["borrow（借入）", "keep (kept) ★", "finish / end（结束）", "be over ★"],
+          ["die（去世）", "be dead ★", "open（打开）", "be open"],
+          ["leave（离开）", "be away (from) ★", "close（关闭）", "be closed"],
+          ["arrive / reach / come（到达）", "be in / be at / be here ★", "marry（结婚）", "be married ★"],
+          ["join（加入组织）", "be in / be a member of ★", "catch a cold（感冒）", "have a cold"]
+        ]
+      },
+      {
+        type: "examples",
+        title: "🔊 8 大时态经典中考例句（点击喇叭跟读！）",
+        items: [
+          { en: "Our teacher told us that the earth moves around the sun.", cn: "老师告诉我们地球绕着太阳转。", note: "客观真理永用一般现在时" },
+          { en: "If it doesn't rain tomorrow, we will go hiking together.", cn: "如果明天不下雨，我们就一起去徒步。", note: "主将从现：从句用 doesn't rain" },
+          { en: "While my mother was cooking, my father was reading a newspaper.", cn: "妈妈做饭的时候，爸爸正在看报纸。", note: "while 连接两个同时进行的过去长动作" },
+          { en: "I have kept this library book for two weeks.", cn: "这本图书馆的书我已经借了两周了。", note: "for two weeks，borrow 变延续动词 keep" },
+          { en: "By the time I got to the station, the train had already left.", cn: "我到达车站时，火车已经开走了。", note: "过去完成时：先开走 had left，后到达 got" },
+          { en: "By the end of next year, we will have learned 3,000 English words.", cn: "到明年年底，我们就已经学完 3000 个英语单词了。", note: "将来完成时：by+将来时间 配 will have done" }
+        ]
+      },
+      {
+        type: "compare",
+        title: "⚠ 中考时态 6 大红绿错题对比（一眼避坑！）",
+        pairs: [
+          { bad: "✗ There will have a basketball match tomorrow.", good: "✓ There will be a basketball match tomorrow.", why: "There be 句型的将来时是 There will be / There is going to be，绝不能把 be 变成 have！" },
+          { bad: "✗ I have bought this bike for three years.", good: "✓ I have had this bike for three years. / I bought it 3 years ago.", why: "buy 是瞬间动作，不能和 for three years 连用，必须变身为延续动词 have！" },
+          { bad: "✗ She has bought this silver ring two days ago.", good: "✓ She bought this silver ring two days ago.", why: "two days ago 是明确的过去时间，只能用一般过去时，不能用现在完成时！" },
+          { bad: "✗ — Where is Lily? — She has been to the bookstore.", good: "✓ — Where is Lily? — She has gone to the bookstore.", why: "人不在现场、还没回来，必须用 has gone to（去过已回才用 has been to）！" },
+          { bad: "✗ I am knowing the answer to this question.", good: "✓ I know the answer to this question.", why: "表示认知/情感的状态动词（know, like, love, hate, want, believe）通常不用于进行时！" },
+          { bad: "✗ By the time you will arrive, I will have cooked dinner.", good: "✓ By the time you arrive, I will have cooked dinner.", why: "将来完成时搭配 by the time 从句时，从句遵循主将从现，用一般现在时！" }
+        ]
+      },
+      {
+        type: "mini_check",
+        title: "✍ 小试牛刀（点击展开答案自查）",
+        items: [
+          { q: "1. 填空：His grandpa ______ (die) for three years, and we still miss him.", a: "has been dead（有 for three years，瞬间动词 die 变延续状态 be dead！）" },
+          { q: "2. 填空：By the time we arrived, the movie ______ (be) on for 10 minutes.", a: "had been（过去的过去用过去完成时 had + 过去分词 been！）" }
+        ]
+      }
+    ]
+  },
+
+  // =======================================================================
+  // 专题 7：常用动词变形大全（70+不规则动词表 · 新增同步！）
+  // =======================================================================
+  {
+    id: "verb_forms",
+    title: "7. 常用动词变形大全",
+    quizTopic: "tenses",
+    level: "小学5年级 ~ 初中中考必背工具表",
+    examWeight: "所有时态与语态的拼写底座：变错一个字母整题归零！",
+    intro: "最全、最细的动词变形手册：三单 (-s/-es)、现在分词 (-ing 与重读闭音节双写清单)、-ed 规则与发音，以及按 AAA / ABA / ABB / ABC 科学分组的 70+ 中考必背不规则动词总表！",
+    cards: [
+      {
+        type: "kid_intro",
+        title: "🌱 5年级秒懂：英语每个动词有“5 套衣服”！",
+        text: "记住一个动词的 5 种形态，你就打通了初中所有时态和被动语态：① 原形（play / write）；② 第三人称单数（plays / writes，he/she/it 专用）；③ 现在分词 -ing（playing / writing，进行时 & 介词后专用）；④ 过去式（played / wrote，一般过去时专用）；⑤ 过去分词（played / written，完成时 have/had done & 被动语态专用）。规则动词穿 -ed，不规则动词按 AAA / ABA / ABB / ABC 四组背，快 3 倍！"
+      },
+      {
+        type: "table",
+        title: "📋 规则动词三大变形速查：三单 (-s/-es) · 现在分词 (-ing) · 过去式 (-ed)",
+        headers: ["变形类别", "核心规律", "高频示例", "易错陷阱 ★"],
+        rows: [
+          ["三单：一般 / s,x,sh,ch,o", "直接 +s；s/x/sh/ch/o 结尾 +es", "works, plays; passes, watches, goes, does", "★ 特殊：have → has"],
+          ["三单：以 y 结尾", "辅音+y 变 i 加 es；元音+y 直接 +s", "study→studies, fly→flies; play→plays", "★ 先看 y 前是不是 a/e/i/o/u"],
+          ["-ing：去哑e / ie变y", "不发音 e 去 e 加 ing；ie 变 y 加 ing", "write→writing, hate→hating; die→dying, lie→lying, tie→tying ★", "★ see→seeing, agree→agreeing 不去e！"],
+          ["-ing：重读闭音节双写 ★", "末尾“辅+元+辅”且重读，双写尾字母+ing", "run→running, swim→swimming, sit→sitting, stop→stopping, begin→beginning, forget→forgetting, plan→planning", "★ 绝不双写大坑：open→opening, listen→listening, visit→visiting, happen→happening！"],
+          ["-ed：规则变化", "一般+ed；哑e+d；辅+y变ied；重读闭音节双写+ed", "worked, lived, studied, satisfied; stopped, planned, dropped, preferred ★", "🔊 发音：清后/t/、浊元/d/、t/d后/ɪd/"]
+        ]
+      },
+      {
+        type: "table",
+        title: "① 不规则动词表（1）：AAA 型（原形=过去式=过去分词） & ABA 型（原形=过去分词）",
+        headers: ["分组类型", "动词原形", "过去式", "过去分词", "中文意思 & 提醒"],
+        rows: [
+          ["AAA (10词)", "cut / put / let", "cut / put / let", "cut / put / let", "切 / 放 / 让（-ing 双写 cutting/putting/letting）"],
+          ["AAA", "hit / hurt", "hit / hurt", "hit / hurt", "撞击 / 伤害（hitting）"],
+          ["AAA", "cost / set", "cost / set", "cost / set", "花费 / 设立（setting）"],
+          ["AAA", "shut / spread", "shut / spread", "shut / spread", "关闭 / 传播（shutting）"],
+          ["AAA ★", "read", "read /red/ ★", "read /red/ ★", "读（拼写不变，过去式/过去分词读 /red/！）"],
+          ["ABA (3词)", "come", "came", "come ★", "来（coming）"],
+          ["ABA", "become", "became", "become ★", "变成，成为"],
+          ["ABA", "run", "ran", "run ★", "跑（running）"]
+        ]
+      },
+      {
+        type: "table",
+        title: "② 不规则动词表（2）：ABB 型大全（过去式 = 过去分词，中考最高频 39 词！）",
+        headers: ["分组记忆", "原形", "过去式 / 过去分词（同形！）", "中文意思"],
+        rows: [
+          ["-aught/-ought ★", "buy / bring / think / fight", "bought / brought / thought / fought", "买 / 带来(有r!) / 思考 / 打架"],
+          ["-aught ★", "catch / teach", "caught / taught", "抓住 / 教（注意用 a！）"],
+          ["-ept / -elt", "feel / keep / sleep / sweep", "felt / kept / slept / swept", "感觉 / 保持 / 睡 / 扫"],
+          ["变 t / d", "leave / meet / lead / feed", "left / met / led / fed", "离开 / 遇见 / 带领 / 喂养"],
+          ["-end → -ent ★", "send / spend / lend", "sent / spent / lent", "寄 / 花费 / 借出"],
+          ["变 t 组", "build / mean / learn / burn / lose", "built / meant / learnt / burnt / lost", "建造 / 意思是 / 学 / 烧 / 丢失"],
+          ["高频元音变", "find / get / have / hear / hold", "found / got / had / heard / held", "找到 / 得到 / 有 / 听见 / 举办"],
+          ["高频元音变", "make / pay / say / sell / tell", "made / paid ★ / said ★ / sold / told", "制作 / 支付 / 说(/sed/) / 卖 / 告诉"],
+          ["高频元音变", "sit / stand / understand / win", "sat / stood / understood / won ★", "坐 / 站 / 理解 / 赢"],
+          ["高频特色组", "stick / shine / dig / hang / shoot / lay", "stuck ★ / shone / dug / hung / shot / laid ★", "坚持粘贴 / 照耀 / 挖 / 悬挂 / 拍摄 / 放置下蛋"]
+        ]
+      },
+      {
+        type: "table",
+        title: "③ 不规则动词表（3）：ABC 型大全（三个形态全不同，36 词韵律分组！）",
+        headers: ["韵律分组", "原形", "过去式", "过去分词", "中文意思"],
+        rows: [
+          ["i → a → u ★", "begin / drink / ring", "began / drank / rang", "begun / drunk / rung", "开始 / 喝 / 响铃"],
+          ["i → a → u ★", "sing / swim / sink", "sang / swam / sank", "sung / swum / sunk", "唱歌 / 游泳 / 下沉"],
+          ["ow/aw→ew→n", "blow / draw / fly", "blew / drew / flew ★", "blown / drawn / flown ★", "吹 / 画 / 飞"],
+          ["ow→ew→own", "grow / know / throw", "grew / knew / threw", "grown / known / thrown", "生长 / 知道 / 扔"],
+          ["超级核心", "be (am/is/are) / do / go", "was, were / did / went", "been / done / gone", "是 / 做 / 去"],
+          ["-en 结尾", "eat / fall / give / forgive", "ate / fell / gave / forgave", "eaten / fallen / given / forgiven", "吃 / 落下 / 给 / 原谅"],
+          ["-en 结尾", "see / take / mistake", "saw / took / mistook", "seen / taken / mistaken", "看见 / 拿走 / 误解"],
+          ["双写 d/t+en ★", "drive / ride / write / rise", "drove / rode / wrote / rose", "driven / ridden ★ / written ★ / risen", "驾驶 / 骑 / 写 / 升起"],
+          ["-oken / -osen", "break / speak / choose / steal", "broke / spoke / chose / stole", "broken / spoken / chosen / stolen", "打破 / 说 / 选择 / 偷"],
+          ["高频压轴 ★", "wake / wear / forget", "woke / wore / forgot", "woken / worn / forgotten ★", "醒来 / 穿戴 / 忘记"],
+          ["高频压轴", "hide / bite / show", "hid / bit / showed", "hidden / bitten / shown", "藏 / 咬 / 展示"]
+        ]
+      },
+      {
+        type: "compare",
+        title: "⚠ 终极魔王避坑：lie vs lay & 双写陷阱对比",
+        pairs: [
+          { bad: "✗ He lied on the grass to look at the stars. (想说“躺”)", good: "✓ He lay on the grass to look at the stars.", why: "背熟口诀“规则的撒谎，不规则的躺，躺过就下蛋，下蛋不规则”：lie(撒谎)-lied-lied；lie(躺)-lay-lain；lay(放置/下蛋)-laid-laid！" },
+          { bad: "✗ She is openning / listenning / visitting now.", good: "✓ She is opening / listening / visiting now.", why: "双音节词重音在第一音节时绝不双写！只有重音在第二音节（begin→beginning, forget→forgetting, prefer→preferring）才双写！" },
+          { bad: "✗ He sticked a photo and teached me English.", good: "✓ He stuck a photo and taught me English.", why: "stick→stuck→stuck，teach→taught→taught（都是 ABB 型不规则动词！）" }
+        ]
+      },
+      {
+        type: "mini_check",
+        title: "✍ 小试牛刀（点击展开答案自查）",
+        items: [
+          { q: "1. 写出三单、-ing、过去式、过去分词：swim / stop / forget / write", a: "swim: swims, swimming, swam, swum | stop: stops, stopping, stopped, stopped | forget: forgets, forgetting, forgot, forgotten | write: writes, writing, wrote, written" },
+          { q: "2. 辨析填空：The hen ______ (lay 下蛋) an egg, and the dog is ______ (lie 躺) beside it.", a: "laid（lay 过去式）; lying（lie 变现在分词 ie→y+ing）" }
+        ]
+      }
+    ]
   }
 ];
