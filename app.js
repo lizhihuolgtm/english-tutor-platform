@@ -11,6 +11,7 @@
 
   let state = loadState();
   let currentGrammarId = "nouns";
+  let currentReadingId = "rose";
   let fcList = [];
   let fcIndex = 0;
   let hideTranslation = false;
@@ -140,6 +141,9 @@
         } else if (view === "grammar") {
           currentGrammarId = fk;
           renderGrammar();
+        } else if (view === "reading") {
+          currentReadingId = fk || "rose";
+          renderReading();
         }
       });
     });
@@ -201,17 +205,23 @@
         }
       });
     });
-    // Search reading
-    window.TUTOR_DATA.reading.paragraphs.forEach(p => {
-      const blob = `${p.en} ${p.cn} ${p.notes.join(" ")}`.toLowerCase();
-      if (blob.includes(q)) {
-        hits.push({
-          tag: "课文",
-          title: `A red, red rose · ${p.num}`,
-          desc: p.notes[0],
-          action: () => switchView("reading")
-        });
-      }
+    // Search all reading passages
+    (window.TUTOR_DATA.readings || []).forEach(rd => {
+      rd.paragraphs.forEach(p => {
+        const blob = `${rd.title} ${p.en} ${p.cn} ${p.notes.join(" ")}`.toLowerCase();
+        if (blob.includes(q)) {
+          hits.push({
+            tag: "课文",
+            title: `${rd.title} · ${p.num}`,
+            desc: p.notes[0],
+            action: () => {
+              currentReadingId = rd.id;
+              switchView("reading");
+              renderReading();
+            }
+          });
+        }
+      });
     });
 
     if (!hits.length) {
@@ -525,9 +535,22 @@
     });
   }
 
-  // ===== Reading View =====
+  // ===== Reading View (Multi-Passage Tabs) =====
   function renderReading() {
-    const r = window.TUTOR_DATA.reading;
+    const list = window.TUTOR_DATA.readings || [];
+    const tabsEl = document.getElementById("readingTabs");
+    tabsEl.innerHTML = list.map(rd => `
+      <button class="g-tab ${rd.id === currentReadingId ? "active" : ""}" data-rid="${rd.id}">${rd.tabTitle}</button>
+    `).join("");
+    tabsEl.querySelectorAll(".g-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentReadingId = btn.dataset.rid;
+        renderReading();
+      });
+    });
+
+    const r = list.find(x => x.id === currentReadingId) || list[0];
+    if (!r) return;
     const wrap = document.getElementById("readingContainer");
     wrap.innerHTML = `
       <div class="emotion-bar">
@@ -542,7 +565,7 @@
       ${r.paragraphs.map((p, idx) => `
         <div class="para-card">
           <div class="para-head">
-            <span class="para-badge">${p.num}</span>
+            <span class="para-badge">${r.title} · ${p.num}</span>
             <button class="btn-outline btn-sm speak-para-btn" data-pidx="${idx}">🔊 朗读本段</button>
           </div>
           <div class="para-en">${p.en}</div>
@@ -565,7 +588,10 @@
     renderReading();
   });
   document.getElementById("speakFullReadingBtn").addEventListener("click", () => {
-    const full = window.TUTOR_DATA.reading.paragraphs.map(p => p.en).join(" ");
+    const list = window.TUTOR_DATA.readings || [];
+    const r = list.find(x => x.id === currentReadingId) || list[0];
+    if (!r) return;
+    const full = r.paragraphs.map(p => p.en).join(" ");
     speak(full);
   });
 

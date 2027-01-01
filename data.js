@@ -73,6 +73,13 @@ window.TUTOR_DATA = {
       summary: "三单(-s/-es)、现在分词(-ing双写清单与不双写陷阱)、-ed发音，以及按AAA/ABA/ABB/ABC分组的70+不规则动词总表。",
       tags: ["重读闭音节双写", "AAA/ABA/ABB/ABC", "70+不规则动词", "lie vs lay"],
       targetView: "grammar", filterKey: "verb_forms"
+    },
+    {
+      id: "R2", date: "2027-01-01", type: "reading", badge: "课文精讲",
+      title: "课文精讲：Impossible → I'm possible（苏炳添）",
+      summary: "5段全文精读、苏炳添成长时间轴、过去完成时 had run、stop doing vs to do、the first...to do 与中考写作模板。",
+      tags: ["苏炳添时间轴", "hold sb. back", "clocked 熟词生义", "as long as"],
+      targetView: "reading", filterKey: "su"
     }
   ],
 
@@ -418,53 +425,100 @@ window.TUTOR_DATA = {
     }
   ],
 
-  reading: {
-    title: "A red, red rose",
-    emotions: [
-      { stage:"Para 1-2", emo:"自卑 / 遮掩", desc:"讨厌草莓红胎记，留长发遮盖" },
-      { stage:"Para 3", emo:"极度紧张", desc:"Maddie 端详脸庞，乌云填满内心" },
-      { stage:"Para 4-5", emo:"惊喜 / 放晴", desc:"被赞美像红玫瑰，首次直视镜子" },
-      { stage:"Para 6", emo:"自信 / 接纳", desc:"I am what I am，拥抱独特之处" }
-    ],
-    paragraphs: [
-      {
-        num:"Para 1",
-        en:"I suppose everyone has something they don't like about themselves. For me, it was the birthmark on my face. It was bright red, the colour of a strawberry.",
-        cn:"我想每个人身上都有自己不喜欢的地方。对我来说，那就是我脸上的胎记。它是鲜红色的，像草莓的颜色。",
-        notes:["I suppose (that)... 我认为/猜想……（口语常省 that）。", "everyone 作主语谓语用单数 has；something (that) they don't like 定语从句。", "the colour of a strawberry 同位语，形象解释 bright red。"]
-      },
-      {
-        num:"Para 2",
-        en:"Sometimes, I felt people secretly looking at my face. But when I turned my head, they looked away. On crowded buses and trains, it felt just like a disaster. With so many people around me, my birthmark burnt red hot. Therefore, I always kept my hair long to cover it until that day.",
-        cn:"有时，我能感觉到人们在偷偷看我的脸。但当我转过头时，他们就把目光移开了。在拥挤的公交车和火车上，那感觉简直像一场灾难。周围有这么多人，我的胎记发烫得通红。因此，我一直留着长发来遮住它，直到那一天。",
-        notes:["feel sb. doing sth. 感官动词，感觉某人正在做某事。", "With so many people around me：with 复合结构作原因/伴随状语。", "keep my hair long（keep + 宾语 + adj.）使保持某种状态；to cover it 表目的。"]
-      },
-      {
-        num:"Para 3",
-        en:"It was a cloudy morning. A new student named Maddie arrived in our class. She sat right beside me. Instead of looking away, Maddie studied my face. This made me so nervous. Clouds came through the window and filled my heart. Suddenly, she said something I would never forget.",
-        cn:"那是一个多云的早晨。一位名叫麦迪的新同学来到我们班。她就坐在我旁边。麦迪没有把目光移开，而是仔细端详着我的脸。这让我非常紧张。乌云透过窗户飘进来，填满了我的心。突然，她说了一句我永远不会忘记的话。",
-        notes:["named Maddie 过去分词短语作后置定语；Instead of looking away（介词+doing）。", "★ 熟词生义：studied 此处意为“仔细端详、审视”（非“学习”）。", "Clouds came through the window and filled my heart：天气隐喻紧张心理！"]
-      },
-      {
-        num:"Para 4",
-        en:"“Sally, right?” she said. “You have a red rose on your face. How beautiful!”",
-        cn:"“你是萨莉，对吧？”她说。“你脸上有一朵红玫瑰。真美啊！”",
-        notes:["How beautiful! 感叹句（How + adj.），对比 What a beautiful rose!", "核心隐喻转折：把胎记比作“红玫瑰”，改变 Sally 的自我认知。"]
-      },
-      {
-        num:"Para 5",
-        en:"I looked up and met her smiling eyes. Although I only replied “thank you”, it turned sunny in my heart. When I got home, I rushed to the bathroom and looked in the mirror. For the first time, I could look at my birthmark without quickly turning away. The shape of it was truly like a flower. The next day, to my surprise, Maddie painted a red rose on her own face!",
-        cn:"我抬起头，迎上了她微笑的双眼。虽然我只回复了一句“谢谢你”，但我的心里已经放晴了。回到家后，我冲进浴室照了照镜子。这是我第一次能够看着自己的胎记，而没有迅速移开目光。它的形状真的像一朵花。第二天，令我惊讶的是，麦迪竟然在自己脸上也画了一朵红玫瑰！",
-        notes:["Although 不与 but 连用；turned sunny 与第3段 cloudy 形成天气隐喻呼应！", "For the first time 第一次（序数词）；without quickly turning away（介词+doing）。", "to my surprise 令我惊讶的是；truly（true 去 e 加 ly）。"]
-      },
-      {
-        num:"Para 6",
-        en:"I haven't told Maddie the whole story yet. Anyway, she has changed me. I have already learnt that I am what I am. Everyone has something special and different — that is what's interesting.",
-        cn:"我还没有把整件事告诉麦迪。不管怎样，她改变了我。我已经懂得了“我就是我”。每个人都有特别和与众不同的地方——那正是让人觉得有趣的地方。",
-        notes:["★ 本单元核心语法——现在完成时：haven't told ... yet（否定句末用 yet）；has changed；have already learnt（肯定句用 already）。", "I am what I am.（我就是我，作文满分升华句）；something special and different（形容词后置）。"]
-      }
-    ]
-  },
+  readings: [
+    {
+      id: "rose",
+      tabTitle: "🌹 1. A red, red rose（接纳自我）",
+      title: "A red, red rose",
+      emotions: [
+        { stage:"Para 1-2", emo:"自卑 / 遮掩", desc:"讨厌草莓红胎记，留长发遮盖" },
+        { stage:"Para 3", emo:"极度紧张", desc:"Maddie 端详脸庞，乌云填满内心" },
+        { stage:"Para 4-5", emo:"惊喜 / 放晴", desc:"被赞美像红玫瑰，首次直视镜子" },
+        { stage:"Para 6", emo:"自信 / 接纳", desc:"I am what I am，拥抱独特之处" }
+      ],
+      paragraphs: [
+        {
+          num:"Para 1",
+          en:"I suppose everyone has something they don't like about themselves. For me, it was the birthmark on my face. It was bright red, the colour of a strawberry.",
+          cn:"我想每个人身上都有自己不喜欢的地方。对我来说，那就是我脸上的胎记。它是鲜红色的，像草莓的颜色。",
+          notes:["I suppose (that)... 我认为/猜想……（口语常省 that）。", "everyone 作主语谓语用单数 has；something (that) they don't like 定语从句。", "the colour of a strawberry 同位语，形象解释 bright red。"]
+        },
+        {
+          num:"Para 2",
+          en:"Sometimes, I felt people secretly looking at my face. But when I turned my head, they looked away. On crowded buses and trains, it felt just like a disaster. With so many people around me, my birthmark burnt red hot. Therefore, I always kept my hair long to cover it until that day.",
+          cn:"有时，我能感觉到人们在偷偷看我的脸。但当我转过头时，他们就把目光移开了。在拥挤的公交车和火车上，那感觉简直像一场灾难。周围有这么多人，我的胎记发烫得通红。因此，我一直留着长发来遮住它，直到那一天。",
+          notes:["feel sb. doing sth. 感官动词，感觉某人正在做某事。", "With so many people around me：with 复合结构作原因/伴随状语。", "keep my hair long（keep + 宾语 + adj.）使保持某种状态；to cover it 表目的。"]
+        },
+        {
+          num:"Para 3",
+          en:"It was a cloudy morning. A new student named Maddie arrived in our class. She sat right beside me. Instead of looking away, Maddie studied my face. This made me so nervous. Clouds came through the window and filled my heart. Suddenly, she said something I would never forget.",
+          cn:"那是一个多云的早晨。一位名叫麦迪的新同学来到我们班。她就坐在我旁边。麦迪没有把目光移开，而是仔细端详着我的脸。这让我非常紧张。乌云透过窗户飘进来，填满了我的心。突然，她说了一句我永远不会忘记的话。",
+          notes:["named Maddie 过去分词短语作后置定语；Instead of looking away（介词+doing）。", "★ 熟词生义：studied 此处意为“仔细端详、审视”（非“学习”）。", "Clouds came through the window and filled my heart：天气隐喻紧张心理！"]
+        },
+        {
+          num:"Para 4",
+          en:"“Sally, right?” she said. “You have a red rose on your face. How beautiful!”",
+          cn:"“你是萨莉，对吧？”她说。“你脸上有一朵红玫瑰。真美啊！”",
+          notes:["How beautiful! 感叹句（How + adj.），对比 What a beautiful rose!", "核心隐喻转折：把胎记比作“红玫瑰”，改变 Sally 的自我认知。"]
+        },
+        {
+          num:"Para 5",
+          en:"I looked up and met her smiling eyes. Although I only replied “thank you”, it turned sunny in my heart. When I got home, I rushed to the bathroom and looked in the mirror. For the first time, I could look at my birthmark without quickly turning away. The shape of it was truly like a flower. The next day, to my surprise, Maddie painted a red rose on her own face!",
+          cn:"我抬起头，迎上了她微笑的双眼。虽然我只回复了一句“谢谢你”，但我的心里已经放晴了。回到家后，我冲进浴室照了照镜子。这是我第一次能够看着自己的胎记，而没有迅速移开目光。它的形状真的像一朵花。第二天，令我惊讶的是，麦迪竟然在自己脸上也画了一朵红玫瑰！",
+          notes:["Although 不与 but 连用；turned sunny 与第3段 cloudy 形成天气隐喻呼应！", "For the first time 第一次（序数词）；without quickly turning away（介词+doing）。", "to my surprise 令我惊讶的是；truly（true 去 e 加 ly）。"]
+        },
+        {
+          num:"Para 6",
+          en:"I haven't told Maddie the whole story yet. Anyway, she has changed me. I have already learnt that I am what I am. Everyone has something special and different — that is what's interesting.",
+          cn:"我还没有把整件事告诉麦迪。不管怎样，她改变了我。我已经懂得了“我就是我”。每个人都有特别和与众不同的地方——那正是让人觉得有趣的地方。",
+          notes:["★ 本单元核心语法——现在完成时：haven't told ... yet（否定句末用 yet）；has changed；have already learnt（肯定句用 already）。", "I am what I am.（我就是我，作文满分升华句）；something special and different（形容词后置）。"]
+        }
+      ]
+    },
+    {
+      id: "su",
+      tabTitle: "🏃 2. Impossible → I'm possible（超越自我）",
+      title: "Impossible → I'm possible",
+      emotions: [
+        { stage:"2006 - 2011", emo:"初露锋芒", desc:"开启运动生涯，跑出 10.16 秒" },
+        { stage:"2014 (25岁)", emo:"冒险从零开始", desc:"更换起跑脚，顶住质疑战胜恐惧" },
+        { stage:"2015", emo:"9.99 秒创历史", desc:"打破 10 秒大关，创造亚洲历史" },
+        { stage:"2021 东京奥运", emo:"9.83 秒进决赛", desc:"首位闯入奥运百米决赛的中国选手" }
+      ],
+      paragraphs: [
+        {
+          num:"Para 1",
+          en:"“Nothing is impossible; the word itself says ‘I'm possible’.” Audrey Hepburn, the British actress and star of the silver screen, said this. However, doubts and fears often hold us back. How can we face them and succeed?",
+          cn:"“没有什么是不可能的；这个词本身就在说‘我可以’。”英国女演员、银幕巨星奥黛丽·赫本曾说过这句话。然而，怀疑和恐惧常常阻碍我们前进。我们该如何面对它们并取得成功呢？",
+          notes:["Nothing is impossible（复合不定代词作主语用单数 is）；the word itself 反身代词作同位语强调“本身”。", "★ hold sb. back“阻碍某人前进”，代词必须放中间（hold us back ✗ hold back us）！", "开篇名言 + 设问（How can we...?），中考励志作文高级开头写法！"]
+        },
+        {
+          num:"Para 2",
+          en:"The runner Su Bingtian gives an excellent answer to this question. The young man began his sporting life in 2006. At that time, no one from Asia had ever run the 100 m race in less than 10 seconds. Su trained hard and quickly became one of the fastest runners in Asia. In 2011, he ran the race in 10.16 seconds.",
+          cn:"短跑运动员苏炳添为这个问题给出了极佳的答案。这位年轻人于 2006 年开启了自己的运动生涯。那时，亚洲还从未有人在 10 秒以内跑完 100 米。苏炳添刻苦训练，很快成为亚洲跑得最快的选手之一。2011 年，他以 10.16 秒的成绩跑完了比赛。",
+          notes:["★ the answer TO this question（“……的答案”介词用 to，不用 of！）；an excellent（元音音素）。", "★ 过去完成时：At that time（2006年）之前 → 过去的过去 had ever run（run-ran-run ABA型）。", "one of the fastest runners（one of + the + 最高级 + 可数复数）；不规则动词 began / became / ran。"]
+        },
+        {
+          num:"Para 3",
+          en:"However, Su wasn't satisfied. To run in under 10 seconds, in 2014, he changed his starting leg. This was a very risky decision. He had to start from zero. At first, he was slower than before. Also, he was 25 years old. At such an age, many runners choose to stop running. People doubted his decision. However, Su fought his fears and became a sporting hero.",
+          cn:"然而，苏炳添并不满足。为了跑进 10 秒以内，2014 年他更换了自己的起跑脚。这是一个非常冒险的决定。他不得不从零开始。起初，他跑得比以前还慢。此外，当时他已经 25 岁了。在这样的年纪，许多短跑运动员都选择停止跑步。人们怀疑他的决定。然而，苏炳添战胜了内心的恐惧，成为了一名体坛英雄。",
+          notes:["To run in under 10 seconds：动词不定式放句首作目的状语（“为了……”）；at first 零冠词固定短语。", "★ stop doing vs stop to do：stop running“停止跑步（退役）”；stop to run“停下来去跑”！", "At such an age（such + a/an + 单数名词）；不规则动词 fight → fought；hero 复数 heroes！"]
+        },
+        {
+          num:"Para 4",
+          en:"In 2015, he clocked 9.99 seconds and made history. In 2021, he finished in 9.83 seconds at the Tokyo Olympics. He also became the first Chinese athlete to run in the Olympic 100 m final.",
+          cn:"2015 年，他跑出了 9.99 秒的成绩并创造了历史。2021 年，他在东京奥运会上以 9.83 秒完赛。他还成为了首位跑进奥运会男子 100 米决赛的中国运动员。",
+          notes:["★ 熟词生义：clock 此处作动词，意为“跑出/创下（……时间成绩）”！make history 创造历史。", "★ 中考压轴句型：the first + 名词 + to do sth.（the first Chinese athlete to run...，不定式作后置定语！）。", "at the Tokyo Olympics（大写+the）；Olympic 形容词修名词不加 s。"]
+        },
+        {
+          num:"Para 5",
+          en:"Su Bingtian has told youngsters, “Never let your age hold you back. Have a try and try harder. I believe you can write your own story.” Nothing is impossible as long as you try and stick to it. Everyone can be a Su-perman!",
+          cn:"苏炳添曾告诉年轻人：“永远不要让年龄阻碍你前进。试一试，并且更加努力地去尝试。我相信你们能书写自己的故事。”只要你去尝试并坚持下去，没有什么是不可能的。每个人都可以成为“苏”式超人！",
+          notes:["has told 现在完成时；Never let your age hold you back（let sb. do sth. 动词原形！）。", "★ as long as“只要”，引导条件状语从句（遵循主将从现！）；stick to it 坚持下去。", "双关彩蛋：Su-perman = Su（苏炳添）+ Superman（超人）！"]
+        }
+      ]
+    }
+  ],
 
   quizBank: [
     // Vocab (8)
@@ -541,6 +595,14 @@ window.TUTOR_DATA = {
     { id:"q57", topic:"tenses", q:"Su Bingtian ______ a new Asian record in Tokyo in 2021.", options:["sets","set","has set","had set"], ans:1, exp:"in 2021 是明确的过去时间，必须用一般过去时（set 属于 AAA 型，过去式同形 set）。" },
     { id:"q58", topic:"tenses", q:"His grandpa ______ for three years, and we still miss him very much.", options:["has died","died","has been dead","was dead"], ans:2, exp:"有 for three years，瞬间动词 die 必须变身为延续状态 be dead → has been dead！" },
     { id:"q59", topic:"tenses", q:"Look! The little cat is ______ comfortably under the warm sun.", options:["lieing","lying","laying","lain"], ans:1, exp:"lie（躺）以 ie 结尾，变现在分词要改 ie 为 y 加 ing → lying！（同理 die→dying, tie→tying）" },
-    { id:"q60", topic:"tenses", q:"Which group of verb forms is COMPLETELY right?（以下哪组动词变形完全正确？）", options:["swim-swam-swum; begin-began-begun","stop-stoped; open-openning","teach-teached; stick-sticked","fly-flied; forget-forgot-forgot"], ans:0, exp:"swim-swam-swum、begin-began-begun（i→a→u 韵律组）完全正确！其余应为 stopped, opening, taught, stuck, flew-flown, forgotten。" }
+    { id:"q60", topic:"tenses", q:"Which group of verb forms is COMPLETELY right?（以下哪组动词变形完全正确？）", options:["swim-swam-swum; begin-began-begun","stop-stoped; open-openning","teach-teached; stick-sticked","fly-flied; forget-forgot-forgot"], ans:0, exp:"swim-swam-swum、begin-began-begun（i→a→u 韵律组）完全正确！其余应为 stopped, opening, taught, stuck, flew-flown, forgotten。" },
+
+    // Reading 2: Impossible -> I'm possible (6)
+    { id:"q61", topic:"reading", q:"In 'Impossible → I'm possible', what does “clocked” in “he clocked 9.99 seconds” mean?", options:["Bought a watch","Wasted time","Finished a race in a certain time","Stopped running"], ans:2, exp:"熟词生义！clock 作动词表示“以……时间完成比赛、跑出某成绩”。" },
+    { id:"q62", topic:"reading", q:"Su Bingtian gives an excellent answer ______ this question.", options:["of","to","for","with"], ans:1, exp:"固定介词搭配：the answer TO the question（“……的答案”必须用 to，类比 the key to the door）！" },
+    { id:"q63", topic:"reading", q:"At such an age, many runners choose to stop ______, but Su fought his fears.", options:["run","to run","running","ran"], ans:2, exp:"stop doing sth. 表示“停止正在做的事（停止跑步/退役）”；stop to do 表示“停下来去做另一件事”！" },
+    { id:"q64", topic:"reading", q:"Su Bingtian became the first Chinese athlete ______ in the Olympic 100 m final.", options:["run","running","to run","ran"], ans:2, exp:"中考压轴句型：the + 序数词 + 名词 + to do sth.（“第几个做某事的人”，动词不定式作后置定语）！" },
+    { id:"q65", topic:"reading", q:"Never let your doubts and fears ______.", options:["hold back you","hold you back","to hold you back","holding you back"], ans:1, exp:"使役动词 let sb. do sth. 用动词原形 hold；动副短语 hold back 接人称代词必须放中间 → hold you back！" },
+    { id:"q66", topic:"reading", q:"Nothing is impossible ______ you try and stick to it.", options:["as long as","as soon as","although","unless"], ans:0, exp:"as long as 意为“只要”，引导条件状语从句（课文原句：只要你尝试并坚持，没有什么不可能）！" }
   ]
 };
